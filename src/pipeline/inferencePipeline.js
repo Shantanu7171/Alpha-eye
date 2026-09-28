@@ -1,26 +1,29 @@
 /**
- * Three-Stage Sequential On-Device Inference Pipeline
+ * Three-Stage Sequential On-Device Inference Pipeline with Integrated Preprocessing
  *
  * Execution Flow:
- * Image
+ * Input image
+ * → preprocessImage(image)
  * → Model 1: Object Detector
- * → if isValidObject === false → stop with OBJECT_NOT_FOUND
- * → if valid → Model 2: Binary Disease Classifier
- * → if hasDisease === false → stop with COMPLETED_NO_DISEASE
- * → if diseased → Model 3: Multiclass Disease Classifier
- * → return COMPLETED_DISEASE_DETECTED
+ * → if invalid → OBJECT_NOT_FOUND
+ * → Model 2: Binary Disease Classifier
+ * → if no disease → COMPLETED_NO_DISEASE
+ * → Model 3: Multiclass Disease Classifier
+ * → COMPLETED_DISEASE_DETECTED
  */
 
 import { objectDetector as defaultObjectDetector } from '../models/objectDetector.js';
 import { diseaseBinaryClassifier as defaultDiseaseBinaryClassifier } from '../models/diseaseBinaryClassifier.js';
 import { diseaseMultiClassifier as defaultDiseaseMultiClassifier } from '../models/diseaseMultiClassifier.js';
+import { preprocessImage as defaultPreprocessImage } from '../preprocessing/index.js';
 
 export class InferencePipeline {
   /**
-   * Runs the 3 sequential models on the input image with early exits and error handling.
+   * Runs the preprocessing and 3 sequential models on the input image with early exits and error handling.
    *
-   * @param {any} image - Raw image reference or input buffer
+   * @param {any} image - Raw image reference, buffer, or image object
    * @param {Object} [options] - Optional configurations
+   * @param {Function} [options.preprocessor] - Injectable preprocessing function (defaults to preprocessImage)
    * @param {Object} [options.models] - Injectable model adapters (useful for mocking/testing)
    * @param {import('../models/objectDetector.js').ObjectDetector} [options.models.objectDetector]
    * @param {import('../models/diseaseBinaryClassifier.js').DiseaseBinaryClassifier} [options.models.diseaseBinaryClassifier]
@@ -31,13 +34,38 @@ export class InferencePipeline {
     const id = `pred_${Date.now()}`;
     const timestamp = new Date().toISOString();
 
+    const preprocessor = options.preprocessor || defaultPreprocessImage;
+
     const models = {
       objectDetector: options.models?.objectDetector || defaultObjectDetector,
       diseaseBinaryClassifier: options.models?.diseaseBinaryClassifier || defaultDiseaseBinaryClassifier,
       diseaseMultiClassifier: options.models?.diseaseMultiClassifier || defaultDiseaseMultiClassifier,
     };
 
-    // Tracking state across stages
+    // -----------------------------------------------------------------
+    // PREPROCESSING STAGE (Runs exactly once before Model 1)
+    // -----------------------------------------------------------------
+    let preprocessedInput;
+    try {
+      preprocessedInput = await preprocessor(image);
+    } catch (err) {
+      return {
+        id,
+        timestamp,
+        image,
+        isValidObject: false,
+        objectConfidence: 0,
+        hasDisease: null,
+        binaryConfidence: null,
+        predictedClass: null,
+        multiConfidence: null,
+        probabilities: null,
+        status: 'FAILED',
+        error: `Preprocessing failed: ${err.message}`,
+      };
+    }
+
+    // Tracking state across model stages
     let objectResult = null;
     let binaryResult = null;
 
@@ -46,7 +74,7 @@ export class InferencePipeline {
       // STAGE 1: Object Detection (External Human Eye Verification)
       // -----------------------------------------------------------------
       try {
-        objectResult = await models.objectDetector.predict(image);
+        objectResult = await models.objectDetector.predict(preprocessedInput);
       } catch (err) {
         return {
           id,
@@ -87,7 +115,7 @@ export class InferencePipeline {
       // Runs ONLY when Model 1 validates the image
       // -----------------------------------------------------------------
       try {
-        binaryResult = await models.diseaseBinaryClassifier.predict(image);
+        binaryResult = await models.diseaseBinaryClassifier.predict(preprocessedInput);
       } catch (err) {
         return {
           id,
@@ -129,7 +157,7 @@ export class InferencePipeline {
       // -----------------------------------------------------------------
       let multiResult = null;
       try {
-        multiResult = await models.diseaseMultiClassifier.predict(image);
+        multiResult = await models.diseaseMultiClassifier.predict(preprocessedInput);
       } catch (err) {
         return {
           id,
