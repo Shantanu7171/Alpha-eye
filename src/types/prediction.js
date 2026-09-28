@@ -1,6 +1,6 @@
 /**
  * Prediction Contracts and JSDoc Definitions
- * Defines schema for outputs generated across the 3-model inference pipeline.
+ * Defines schema for outputs generated across the 3-model inference pipeline and storage.
  */
 
 /**
@@ -31,4 +31,15 @@
  * // Overall Pipeline Status
  * @property {PredictionStatus} status - Overall pipeline outcome
  * @property {string|null} [error] - Error message if execution encountered a failure
+ */
+
+/**
+ * Interface contract for prediction persistence repositories.
+ *
+ * @typedef {Object} IPredictionRepository
+ * @property {(prediction: PredictionResult) => Promise<PredictionResult>} savePrediction - Saves a prediction record
+ * @property {() => Promise<Array<PredictionResult>>} getPredictions - Retrieves all prediction records
+ * @property {(id: string) => Promise<PredictionResult|null>} getPredictionById - Retrieves a prediction record by ID
+ * @property {(id: string) => Promise<boolean>} deletePrediction - Deletes a prediction record by ID
+ * @property {() => Promise<void>} clearPredictions - Clears all prediction records
  */

@@ -1,6 +1,6 @@
-# Eye Disease Prediction (Three-Stage Sequential Inference)
+# Eye Disease Prediction (Offline-First On-Device AI Architecture)
 
-Offline-first React Native architecture and contract specifications for 3 sequential on-device models and image preprocessing pipeline.
+Offline-first React Native architecture and contract specifications for 3 sequential on-device models, image preprocessing, and prediction history storage.
 
 ---
 
@@ -14,7 +14,7 @@ src/
 │   ├── diseaseMultiClassifier.js      # Model 3: Multiclass disease classification (specific pathology)
 │   └── index.js                       # Models exports
 ├── pipeline/
-│   ├── inferencePipeline.js           # 3-stage sequential orchestration with early exits
+│   ├── inferencePipeline.js           # 3-stage sequential orchestration with early exits & preprocessing
 │   └── index.js                       # Pipeline exports
 ├── preprocessing/
 │   ├── imageDecoder.js                # Image validation and buffer decoding
@@ -26,18 +26,39 @@ src/
 │   └── index.js                       # Preprocessing module exports
 ├── storage/
 │   ├── repositories/
-│   │   └── predictionRepository.js    # Prediction history interface (implementation empty)
+│   │   └── predictionRepository.js    # Prediction history repository abstraction
 │   └── index.js                       # Storage exports
 ├── services/
-│   ├── predictionService.js           # Application service exposing analyzeImage(image)
+│   ├── predictionService.js           # Application service (coordinates pipeline + persistence)
 │   └── index.js                       # Services exports
 ├── types/
-│   ├── prediction.js                  # PredictionResult & status JSDoc contracts
+│   ├── prediction.js                  # PredictionResult & IPredictionRepository JSDoc contracts
 │   ├── model.js                       # Model interface & output JSDoc contracts
 │   └── index.js                       # Types exports
 └── utils/
     └── index.js                       # Utilities entry point
 ```
+
+---
+
+## 💾 Offline Storage & Service Architecture
+
+### 1. PredictionRepository ([src/storage/repositories/predictionRepository.js](src/storage/repositories/predictionRepository.js))
+Provides an offline repository abstraction for managing prediction history:
+* `savePrediction(prediction)`: Persists a prediction record.
+* `getPredictions()`: Retrieves all stored prediction records (newest first).
+* `getPredictionById(id)`: Retrieves a prediction record by its ID.
+* `deletePrediction(id)`: Deletes a prediction record by ID.
+* `clearPredictions()`: Clears all history.
+
+### 2. PredictionService ([src/services/predictionService.js](src/services/predictionService.js))
+Coordinates between the inference pipeline and local storage:
+* Exposes `analyzeImage(image, options)`.
+* Runs the image through `InferencePipeline.run(image, options)`.
+* **Saves only successful/completed predictions** (`COMPLETED_DISEASE_DETECTED` and `COMPLETED_NO_DISEASE`).
+* **Never saves failed predictions** (`status === 'FAILED'`).
+* Returns the full `PredictionResult` to the caller.
+* Exposes history accessors: `getHistory()`, `getPredictionById(id)`, `deletePrediction(id)`, `clearHistory()`.
 
 ---
 
