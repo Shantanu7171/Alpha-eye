@@ -1,0 +1,28 @@
+{
+  "name": "eye-disease-prediction",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first React Native application for eye disease prediction with two-stage on-device ML pipeline",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-native start",
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "lint": "eslint .",
+    "test": "node test_pipeline.js && node test_preprocessing.js",
+    "test:pipeline": "node test_pipeline.js",
+    "test:preprocessing": "node test_preprocessing.js"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-native": "0.76.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "metro-react-native-babel-preset": "^0.77.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

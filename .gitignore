@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production / Builds
+android/build/
+android/app/build/
+ios/build/
+ios/Pods/
+
+# Metro / React Native cache
+.metro/
+.expo/
+.bundle/
+
+# Local Environment & Editor
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
