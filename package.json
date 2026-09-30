@@ -9,10 +9,11 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "lint": "eslint .",
-    "test": "node test_pipeline.js && node test_preprocessing.js && node test_storage.js",
+    "test": "node test_pipeline.js && node test_preprocessing.js && node test_storage.js && node test_models.js",
     "test:pipeline": "node test_pipeline.js",
     "test:preprocessing": "node test_preprocessing.js",
-    "test:storage": "node test_storage.js"
+    "test:storage": "node test_storage.js",
+    "test:models": "node test_models.js"
   },
   "dependencies": {
     "react": "18.3.1",

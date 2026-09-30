@@ -4,6 +4,18 @@
  */
 
 /**
+ * Lifecycle states for on-device ML model adapters.
+ * @readonly
+ * @enum {string}
+ */
+export const MODEL_STATES = Object.freeze({
+  UNLOADED: 'UNLOADED',
+  LOADING: 'LOADING',
+  READY: 'READY',
+  ERROR: 'ERROR',
+});
+
+/**
  * Model 1: Object Detection Output Contract
  * Determines whether the input image contains an external human eye.
  *
@@ -38,7 +50,9 @@
  * Ensures models remain separate, modular, and independently replaceable.
  *
  * @typedef {Object} IModel
- * @property {() => Promise<void>} load - Initializes the model into memory
+ * @property {(options?: Object) => Promise<boolean|void>} load - Initializes the model into memory
  * @property {(input: any) => Promise<any>} predict - Executes inference
  * @property {() => Promise<void>} unload - Releases model resources from memory
+ * @property {() => boolean} isReady - Checks whether model is loaded and ready for inference
+ * @property {() => string} getState - Returns the current lifecycle state (UNLOADED, LOADING, READY, ERROR)
  */
