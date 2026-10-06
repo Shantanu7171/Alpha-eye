@@ -13,7 +13,9 @@
     "test:pipeline": "node test_pipeline.js",
     "test:preprocessing": "node test_preprocessing.js",
     "test:storage": "node test_storage.js",
-    "test:models": "node test_models.js"
+    "test:models": "node test_models.js",
+    "test:real-models": "node test_real_models.js",
+    "test:real-pipeline": "node test_real_pipeline.js"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -32,6 +32,7 @@ export const MODEL_STATES = Object.freeze({
  * @typedef {Object} DiseaseBinaryOutput
  * @property {boolean} hasDisease - True if disease/pathology is detected
  * @property {number} confidence - Classification confidence score between 0.0 and 1.0
+ * @property {number} [diseaseProbability] - Raw sigmoid probability output from the model (0.0 to 1.0)
  */
 
 /**
