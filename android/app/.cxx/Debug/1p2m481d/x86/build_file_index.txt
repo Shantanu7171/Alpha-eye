@@ -1,0 +1,2 @@
+D:\final_year\node_modules\react-native-fast-tflite\android\build\generated\source\codegen\jni\CMakeLists.txt
+D:\final_year\node_modules\react-native\ReactAndroid\cmake-utils\default-app-setup\CMakeLists.txt

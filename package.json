@@ -7,7 +7,6 @@
   "scripts": {
     "start": "react-native start",
     "android": "react-native run-android",
-    "ios": "react-native run-ios",
     "lint": "eslint .",
     "test": "node test_pipeline.js && node test_preprocessing.js && node test_storage.js && node test_models.js",
     "test:pipeline": "node test_pipeline.js",
@@ -18,12 +17,17 @@
     "test:real-pipeline": "node test_real_pipeline.js"
   },
   "dependencies": {
+    "@react-native/babel-preset": "^0.76.1",
+    "@react-native/metro-config": "^0.76.1",
     "react": "18.3.1",
-    "react-native": "0.76.1"
+    "react-native": "0.76.1",
+    "react-native-fast-tflite": "1.5.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "^15.0.0",
+    "@react-native-community/cli-platform-android": "^15.0.0",
     "metro-react-native-babel-preset": "^0.77.0"
   },
   "engines": {

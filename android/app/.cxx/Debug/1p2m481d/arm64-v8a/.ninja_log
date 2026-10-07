@@ -1,0 +1,12 @@
+# ninja log v5
+6	72	0	D:/final_year/android/app/.cxx/Debug/1p2m481d/arm64-v8a/CMakeFiles/cmake.verify_globs	a73ae5b6efe63ca5
+80	8522	8130914651525146	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/States.cpp.o	cc143c9f81a11831
+29	8793	8130914654236877	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/EventEmitters.cpp.o	d55357fab9e5694e
+60	8820	8130914654522099	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/TfliteJSI-generated.cpp.o	f6bceb9923e90e81
+20	9016	8130914656483167	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/Tflite-generated.cpp.o	7298138878ce2ed0
+10	9505	8130914661353332	CMakeFiles/appmodules.dir/D_/final_year/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	a9fee96e187bbe8f
+70	9861	8130914664943219	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/ShadowNodes.cpp.o	6f9a60a4af4ea66
+40	9992	8130914666267680	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/ComponentDescriptors.cpp.o	7f57f70690d69670
+1	10081	8130914667057101	CMakeFiles/appmodules.dir/OnLoad.cpp.o	f53269c6873f2b84
+49	13592	8130914702241516	Tflite_autolinked_build/CMakeFiles/react_codegen_Tflite.dir/react/renderer/components/Tflite/Props.cpp.o	e7a33743b75c14b1
+13594	13864	8130914704962243	D:/final_year/android/app/build/intermediates/cxx/Debug/1p2m481d/obj/arm64-v8a/libappmodules.so	ab313a41289f6c59

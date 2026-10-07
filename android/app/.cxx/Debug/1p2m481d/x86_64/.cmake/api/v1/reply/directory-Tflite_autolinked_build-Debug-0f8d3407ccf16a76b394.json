@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "Tflite_autolinked_build",
+		"source" : "D:/final_year/node_modules/react-native-fast-tflite/android/build/generated/source/codegen/jni"
+	}
+}
