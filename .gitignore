@@ -30,3 +30,7 @@ android/app/build/
 android/build/
 node_modules/
 android/local.properties
+server/.venv/
+server/__pycache__/
+dist/
+*.pyc

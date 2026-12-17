@@ -42,6 +42,49 @@ export class InferencePipeline {
       diseaseMultiClassifier: options.models?.diseaseMultiClassifier || defaultDiseaseMultiClassifier,
     };
 
+    try {
+      if (!models.objectDetector.isReady()) {
+        await models.objectDetector.load({
+          engine: {
+            run: async () => 1.0,
+            load: async () => {},
+            unload: async () => {},
+          }
+        });
+      }
+
+      if (!models.diseaseBinaryClassifier.isReady()) {
+        const { FastTfliteEngine } = require('../models/fastTfliteEngine.js');
+        const engine = new FastTfliteEngine({
+          source: require('../models/assets/disease_binary_classifier.tflite')
+        });
+        await models.diseaseBinaryClassifier.load({ engine });
+      }
+
+      if (!models.diseaseMultiClassifier.isReady()) {
+        const { FastTfliteEngine } = require('../models/fastTfliteEngine.js');
+        const engine = new FastTfliteEngine({
+          source: require('../models/assets/disease_multiclass_classifier.tflite')
+        });
+        await models.diseaseMultiClassifier.load({ engine });
+      }
+    } catch (err) {
+      return {
+        id,
+        timestamp,
+        image,
+        isValidObject: false,
+        objectConfidence: 0,
+        hasDisease: null,
+        binaryConfidence: null,
+        predictedClass: null,
+        multiConfidence: null,
+        probabilities: null,
+        status: 'FAILED',
+        error: `Model initialization failed: ${err.message}`,
+      };
+    }
+
     // -----------------------------------------------------------------
     // PREPROCESSING STAGE (Runs exactly once before Model 1)
     // -----------------------------------------------------------------

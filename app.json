@@ -1,4 +1,43 @@
 {
-  "name": "EyeDiseasePrediction",
-  "displayName": "Eye Disease Prediction"
+  "expo": {
+    "name": "EyeCare",
+    "slug": "AlphaEye",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "eyediseaseapp",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "EyeScan requires access to your photo library to select eye and retinal images for screening.",
+          "cameraPermission": "EyeScan requires access to your camera to capture high-clarity eye photos for AI analysis."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "EyeCare requires access to your camera to capture eye photos for screening."
+        }
+      ],
+      "expo-font",
+      "expo-router"
+    ]
+  }
 }

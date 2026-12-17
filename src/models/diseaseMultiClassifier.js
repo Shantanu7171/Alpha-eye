@@ -211,9 +211,9 @@ export class DiseaseMultiClassifier {
       if (Number.isNaN(val) || !Number.isFinite(val)) {
         throw new Error(`[DiseaseMultiClassifier] Input tensor contains NaN or non-finite values at index ${i}.`);
       }
-      if (val < 0.0 || val > 255.0) {
+      if (val < -1.0 || val > 255.0) {
         throw new Error(
-          `[DiseaseMultiClassifier] Input pixel values out of range at index ${i} (value: ${val}). Expected range [0, 255].`
+          `[DiseaseMultiClassifier] Input pixel values out of range at index ${i} (value: ${val}). Expected range [-1.0, 255.0].`
         );
       }
     }

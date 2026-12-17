@@ -13,6 +13,9 @@
  * @property {number} channels - Number of color channels (1 = Grayscale, 3 = RGB, 4 = RGBA)
  */
 
+import { Buffer } from 'buffer';
+import jpeg from 'jpeg-js';
+
 /**
  * Validates and decodes an image input.
  *
@@ -23,6 +26,23 @@
 export function decodeImage(input) {
   if (!input || typeof input !== 'object') {
     throw new Error('Image decoding failed: Invalid or missing image input.');
+  }
+
+  // Extract from base64 if provided by ImagePicker
+  if (input.base64) {
+    try {
+      const buffer = Buffer.from(input.base64, 'base64');
+      // Decode JPEG buffer to raw RGBA pixels
+      const rawImageData = jpeg.decode(buffer, { useTArray: true });
+      return {
+        width: rawImageData.width,
+        height: rawImageData.height,
+        data: rawImageData.data,
+        channels: 4, // jpeg-js returns RGBA (4 channels)
+      };
+    } catch (err) {
+      throw new Error(`Image decoding failed (base64): ${err.message}`);
+    }
   }
 
   const { width, height, data, channels = 3 } = input;

@@ -56,7 +56,7 @@ export function formatForTFLite(image224) {
     dtype: 'float32',
     length: numElements,
     byteLength: float32Data.byteLength,
-    valueRange: [0, 255],
+    valueRange: [0, 1], // Updated to reflect normalization
     width: 224,
     height: 224,
     channels: 3,

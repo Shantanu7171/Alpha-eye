@@ -1,7 +1,0 @@
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\Tflite-generated.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\ComponentDescriptors.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\EventEmitters.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\Props.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\ShadowNodes.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\States.cpp.o
-D:\final_year\android\app\.cxx\Debug\1p2m481d\x86\Tflite_autolinked_build\CMakeFiles\react_codegen_Tflite.dir\react\renderer\components\Tflite\TfliteJSI-generated.cpp.o
